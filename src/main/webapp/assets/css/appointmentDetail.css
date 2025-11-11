@@ -1,0 +1,178 @@
+body {
+	background-color: #f5f6f8;
+}
+
+.page-wrap {
+	max-width: 1200px;
+	margin: 24px auto 48px;
+}
+
+.card-panel {
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+	padding: 24px;
+}
+
+h2.page-title {
+	font-size: 20px;
+	font-weight: 600;
+	margin: 0 0 20px;
+	color: #111;
+}
+
+.toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.btn-row-left {
+	display: flex;
+	gap: 8px;
+}
+
+.grid2 {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 24px;
+}
+
+.subcard {
+	background: #fff;
+	border: 1px solid #eee;
+	border-radius: 10px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+	padding: 16px;
+}
+
+.sub-header-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	margin-bottom: 12px;
+}
+
+.section-title-sm {
+	font-size: 15px;
+	font-weight: 600;
+	color: #111;
+}
+
+.table-wrap {
+	width: 100%;
+	overflow-x: auto;
+}
+
+table.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+	background-color: #fff;
+}
+
+table.table thead th {
+	text-align: left;
+	font-weight: 600;
+	color: #333;
+	padding: 10px;
+	border-bottom: 2px solid #eee;
+	white-space: nowrap;
+}
+
+table.table tbody td {
+	padding: 10px;
+	border-bottom: 1px solid #eee;
+	color: #222;
+	vertical-align: top;
+}
+
+/* số: căn giữa; text: căn trái (mặc định) */
+.num {
+	text-align: center;
+	white-space: nowrap;
+}
+
+.totals-box {
+	margin-top: 32px;
+	padding: 16px;
+	background: #fff;
+	border: 1px solid #eee;
+	border-radius: 10px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 16px;
+	align-items: flex-start;
+	text-align: right;
+}
+
+.totals-values {
+	font-size: 14px;
+	line-height: 1.5;
+	color: #222;
+	min-width: 220px;
+}
+
+.totals-values div {
+	display: flex;
+	justify-content: space-between;
+	min-width: 220px;
+	gap: 12px;
+}
+
+.totals-values div span.label {
+	color: #555;
+}
+
+.totals-values div span.value {
+	font-weight: 600;
+	color: #000;
+}
+
+.technician-footer-row {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 16px;
+}
+
+.btn-danger {
+	color: #d92d20; /* đỏ chữ */
+	border: 1px solid #ffd1cc; /* viền đỏ nhạt */
+	background: #fff5f4; /* nền hồng nhạt */
+}
+
+.btn-danger:hover {
+	background: #ffe6e2;
+	border-color: #ffc7be;
+}
+
+.toolbar {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin-bottom: 16px;
+}
+
+.toolbar .btn-row-left {
+	flex: 0 0 auto;
+}
+
+.toolbar-center {
+	flex: 1 1 auto;
+	text-align: center;
+	font-weight: 600;
+	color: #111;
+}
+
+.toolbar-right {
+	flex: 0 0 auto;
+}
+
+.toolbar-note {
+	opacity: .85;
+}

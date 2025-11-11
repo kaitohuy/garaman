@@ -1,0 +1,65 @@
+
+.form-card {
+    padding: 16px;
+    background-color: #fff;
+}
+
+.form-card .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px; 
+}
+
+.form-card .col-1 {
+    grid-column: 1 / -1;
+}
+
+.form-card label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+.form-card input[type="text"],
+.form-card input[type="date"],
+.form-card input[type="time"],
+.form-card textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0; 
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: inherit;
+    box-sizing: border-box; 
+}
+
+.form-card textarea {
+    resize: vertical;
+}
+
+.flatpickr-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.flatpickr-wrapper input {
+    width: 100%;
+    box-sizing: border-box; 
+}
+
+.flatpickr-wrapper .input-icon {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    opacity: 0.7;
+    font-size: 1.1em;
+    color: #555;
+}
+
+.flatpickr-wrapper .input-icon:hover {
+    opacity: 1;
+}

@@ -1,0 +1,63 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%
+  // Ưu tiên lấy từ HomeServlet (request attributes)
+  String viewMode = (String) request.getAttribute("viewMode");
+  Boolean isCustomerAttr = (Boolean) request.getAttribute("isCustomer");
+  Boolean isStaffAttr    = (Boolean) request.getAttribute("isStaff");
+  Boolean loggedInAttr   = (Boolean) request.getAttribute("loggedIn");
+  String  ctaHrefAttr    = (String) request.getAttribute("ctaHref");
+  String  ctaTextAttr    = (String) request.getAttribute("ctaText");
+
+  // Fallback từ session (khi trang không đi qua HomeServlet)
+  javax.servlet.http.HttpSession sess = request.getSession(false);
+  String role = (sess != null) ? (String) sess.getAttribute("role") : null;
+
+  boolean isCustomer = (isCustomerAttr != null) ? isCustomerAttr : "CUSTOMER".equalsIgnoreCase(role);
+  boolean isStaff    = (isStaffAttr    != null) ? isStaffAttr    : "STAFF".equalsIgnoreCase(role);
+  boolean loggedIn   = (loggedInAttr   != null) ? loggedInAttr   : (sess != null && sess.getAttribute("username") != null);
+
+  if (viewMode == null) {
+    viewMode = (role == null) ? "public" : (isCustomer ? "customer" : "staff");
+  }
+
+  // CTA: dùng attribute nếu có, nếu không tự suy
+  String ctaHref = (ctaHrefAttr != null) ? ctaHrefAttr
+                  : (isCustomer ? "booking.jsp" : (isStaff ? (request.getContextPath()+"/reception") : "login.jsp"));
+  String ctaText = (ctaTextAttr != null) ? ctaTextAttr
+                  : (isCustomer ? "Booking Appointment" : (isStaff ? "Reception Vehicle" : "Login"));
+
+  // Brand → luôn trỏ về HomeServlet
+  String brandHref = request.getContextPath() + "/home" + ("public".equals(viewMode) ? "" : ("?view=" + viewMode));
+%>
+
+<header class="site-header">
+  <div class="container header-row">
+    <div class="brand">
+      <a href="<%= brandHref %>" class="logo">GaraMan</a>
+    </div>
+
+    <nav class="nav">
+      <a href="<%= request.getContextPath() %>/home#services">Services</a>
+      <a href="<%= request.getContextPath() %>/home#how-it-works">Workflow</a>
+      <a href="<%= request.getContextPath() %>/home#contact">Contact</a>
+    </nav>
+
+    <div class="auth">
+      <% if (!loggedIn) { %>
+        <a class="btn btn-ghost" href="<%= request.getContextPath() %>/login.jsp">Login</a>
+        <a class="btn btn-primary" href="<%= request.getContextPath() %>/register.jsp">Register</a>
+      <% } else { %>
+        <a class="btn btn-primary <%= isCustomer ? "js-open-booking" : "" %>"
+           href="<%= ctaHref %>"
+           <% if (isCustomer) { %> data-src="<%= request.getContextPath() %>/booking-form" <% } %>>
+           <%= ctaText %>
+        </a>
+        <form method="post" action="<%= request.getContextPath() %>/logout" style="display:inline;margin-left:8px">
+          <button class="btn btn-ghost" type="submit" onclick="return confirm('Log out?')">Logout</button>
+        </form>
+      <% } %>
+    </div>
+
+    <button class="menu-toggle" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">☰</button>
+  </div>
+</header>
